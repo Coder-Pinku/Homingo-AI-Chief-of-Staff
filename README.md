@@ -1,267 +1,167 @@
 # Homingo AI Chief of Staff
 
-> Your Personal Executive Assistant, Powered by AI
+> A personal chief of staff for everyone: one assistant for your email, tasks, calendar, reminders and bills, that asks before it spends money or sends anything.
 
-## 🚀 Overview
+Built for **Homingo Hack Days 2026, Problem Statement A3: Personal Staff for Everyone.**
 
-Everyone deserves a personal chief of staff.
-
-Managing emails, appointments, reminders, bills, schedules, and daily tasks consumes a significant portion of people's time and attention. While executives often rely on personal assistants to stay organized, most individuals must manage these responsibilities on their own.
-
-**Homingo AI Chief of Staff** is an intelligent AI-powered assistant designed to help users organize, prioritize, and manage their personal and professional lives through a unified dashboard and agentic workflow.
-
-Developed for the **Homingo Hack Days - Problem Statement A3: Personal Staff for Everyone.**
+**Demo video:** `<ADD LINK HERE>`  |  **Team:** Priyanka Dutta, Bipasha Saha
 
 ---
 
-## 🎯 Problem Statement
+## The problem
 
-Modern users interact with multiple platforms every day:
+Wealthy people have assistants who handle mail, appointments, bills and errands. Everyone else does it alone, late and badly, across many apps. We built one assistant that reads your inbox, turns it into tasks, books your time, reminds you, and prepares payments, while keeping a person in control of anything risky.
 
-- Email applications
-- Calendars
-- To-do lists
-- Reminder systems
-- Scheduling tools
+## What it does
 
-Important tasks are often scattered across these services, making it difficult to stay organized and productive.
+| Agent | What you get |
+|---|---|
+| **Chief of Staff** | One chat box. Understands what you ask and sends it to the right specialist. |
+| **Email Agent** | Summarizes each email, rates priority (high / medium / low), extracts action items and turns them into tasks. Drafts replies. |
+| **Task Agent** | Creates and ranks tasks by priority and due date. Handles bills and refunds. |
+| **Calendar Agent** | Books appointments, detects double-bookings, suggests the next free slot. |
+| **Reminder Agent** | Sets reminders and writes a daily briefing. |
 
-Our goal is to create a unified AI-powered personal staff that acts as a trusted assistant capable of understanding, organizing, and managing everyday responsibilities.
+The dashboard has two views: **Overview** (briefing, approvals, inbox, tasks, calendar, chat) and **Talk to agents** (one tab per agent, so you can speak to a specialist directly).
 
----
+### Built to be trusted with money and private data
 
-## 💡 Solution
+- **Human approval for risky actions.** Paying a bill, requesting a refund and sending an email never happen automatically. They wait in the Approvals panel until you click Approve.
+- **Fail-closed.** Any action type the system does not recognise also needs approval.
+- **Private data stays private.** Card, SSN and account numbers are masked before any text is sent to an AI model.
+- **Audit log.** Every agent action is recorded (`GET /api/approvals/audit/log`).
+- **Per-user data.** Passwords are hashed (PBKDF2), sessions use JWT, and every query is scoped to the signed-in user.
 
-Homingo AI Chief of Staff serves as a personal operations manager that:
+## Quick start
 
-✅ Summarizes and prioritizes emails
+**You need:** Python 3.11 or newer and Node.js 18 or newer. No API key is required: the default `mock` mode uses built-in rules.
 
-✅ Extracts actionable tasks
+### 1. Backend (terminal 1)
 
-✅ Creates reminders automatically
-
-✅ Manages schedules and appointments
-
-✅ Provides intelligent daily briefings
-
-✅ Helps users stay organized from a single interface
-
-Rather than forcing users to manage multiple applications, our solution delivers a centralized AI experience.
-
----
-
-## 🧠 Agent Architecture
-
-The user interacts with a single AI assistant.
-
-Internally, the system uses a hierarchical agent architecture:
-
-```text
-User
-  │
-  ▼
-AI Chief of Staff
-  │
-  ├── Email Agent
-  ├── Task Agent
-  ├── Calendar Agent
-  └── Reminder Agent
+```bash
+cd backend
+python -m venv .venv
+# Windows:      .venv\Scripts\activate
+# macOS/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+# Windows: copy .env.example .env      macOS/Linux: cp .env.example .env
+python -m uvicorn main:app --reload --port 8000
 ```
 
-The Chief of Staff Agent acts as the coordinator that delegates responsibilities to specialized agents and combines their outputs into a seamless user experience.
+You should see `Uvicorn running on http://127.0.0.1:8000`. API docs: http://localhost:8000/docs
 
----
+### 2. Frontend (terminal 2)
 
-## 🏗 System Architecture
-
-```text
-User
-  │
-  ▼
-React Dashboard
-  │
-  ▼
-FastAPI Backend
-  │
-  ▼
-Chief of Staff Agent
-  │
-  ├── Email Agent
-  ├── Task Agent
-  ├── Calendar Agent
-  └── Reminder Agent
-  │
-  ▼
-Gemini / OpenAI
-  │
-  ▼
-SQLite Database
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
----
+Open **http://localhost:5173**, create an account, and you are in.
 
-## ✨ Key Features
+### 3. Try it (about 90 seconds)
 
-### 📧 Email Agent
-- Email summarization
-- Action item extraction
-- Priority detection
+In the chat box, type these one at a time:
 
-### ✅ Task Agent
-- Smart task creation
-- Task prioritization
-- Progress tracking
+1. `Summarize my emails` : the inbox fills and tasks appear.
+2. `What should I do first?` : tasks ranked by urgency.
+3. `Pay 84.50 electricity bill` : an amber **Waiting for your approval** box appears. Nothing is paid until you click **Approve**.
+4. `Schedule dentist tomorrow at 3pm`, then `Schedule standup tomorrow at 3pm` : the second is refused as a clash, with a free slot suggested.
+5. `Remind me to call mum tomorrow at 6pm`
+6. Open an email and click **Draft a reply**, then **Send for approval**.
 
-### 📅 Calendar Agent
-- Appointment scheduling
-- Calendar management
-- Conflict detection
+You can also open **Talk to agents** (top of the page) and use the suggestion chips on each agent's tab.
 
-### 🔔 Reminder Agent
-- Deadline reminders
-- Daily briefings
-- Smart notifications
+To reset all data, stop the backend and delete `backend/homingo.db`.
 
-### 🎯 Chief of Staff Agent
-- Intent understanding
-- Agent orchestration
-- Unified decision-making
+### Optional: use a real AI model
 
----
+Edit `backend/.env`:
 
-## 🛠 Technology Stack
+```
+LLM_PROVIDER=gemini          # or openai
+GEMINI_API_KEY=your-key      # or OPENAI_API_KEY
+```
 
-### Frontend
-- React.js
-- Tailwind CSS
+If a model call fails for any reason, the agents fall back to the rule-based mode automatically, so the app keeps working.
 
-### Backend
-- FastAPI
-- Python
+## AI tools, models and libraries
 
-### AI Layer
-- Gemini API / OpenAI API
+**AI models (optional, switchable in `.env`)**
+- Google Gemini via the Gemini REST API (default model name `gemini-2.0-flash`, configurable with `GEMINI_MODEL`)
+- OpenAI Chat Completions API (default `gpt-4o-mini`, configurable with `OPENAI_MODEL`)
+- `mock`: deterministic rule-based fallback, no API key needed (used for tests and the default demo)
 
-### Database
-- SQLite
+**Backend:** Python, FastAPI, Uvicorn, SQLAlchemy (SQLite), Pydantic, PyJWT, httpx, python-dotenv, email-validator
 
-### Version Control
-- Git
-- GitHub
+**Frontend:** React 18, Vite, Tailwind CSS 4
 
----
+**AI-assisted development:** the code was written with help from Anthropic's Claude as a coding assistant and reviewed and tested by the team.
 
-## 📂 Project Structure
+## Architecture
+
+```text
+React dashboard -> FastAPI -> Chief of Staff agent
+                                ├─ Email Agent
+                                ├─ Task Agent
+                                ├─ Calendar Agent
+                                └─ Reminder Agent
+                              tools -> services -> SQLite
+                              LLM: Gemini | OpenAI | rule-based fallback
+                              Risky actions -> Approval queue -> user decides
+```
+
+More detail: [docs/architecture.md](docs/architecture.md), [docs/api_documentation.md](docs/api_documentation.md), [docs/research_methodology.md](docs/research_methodology.md).
+
+## Project structure
 
 ```text
 Homingo-AI-Chief-of-Staff
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── App.jsx
-│   └── package.json
-|
 ├── backend/
-│   ├── agents/
-│   │   ├── chief_agent.py
-│   │   ├── email_agent.py
-│   │   ├── task_agent.py
-│   │   ├── calendar_agent.py
-│   │   └── reminder_agent.py
-│   │
-|   ├── tools/
-│   │   ├── gmail_tools.py
-│   │   ├── calendar_tools.py
-│   │   ├── task_tools.py
-│   │   └── reminder_tools.py
-│   │
-│   ├── memory/
-│   │   ├── short_term.py
-│   │   └── long_term.py
-│   │
-│   ├── api/
-│   │   ├── chat.py
-│   │   ├── tasks.py
-│   │   ├── calendar.py
-│   │   └── auth.py
-│   │
-│   ├── services/
-│   │   ├── email_service.py
-│   │   ├── calendar_service.py
-│   │   └── notification_service.py
-│   │
-│   ├── security/
-│   │   ├── permissions.py
-│   │   └── authentication.py
-│   │
-│   ├── database/
-│   │   ├── models.py
-│   │   └── database.py
-│   │
-│   └── evaluation/
-│       └── benchmark.py   
-│
+│   ├── agents/        chief, email, task, calendar, reminder agents
+│   ├── tools/         inbox, calendar, task, reminder tools
+│   ├── memory/        short-term (recent turns) and long-term (saved facts)
+│   ├── api/           REST routes: auth, chat, tasks, calendar, emails, reminders, approvals
+│   ├── services/      LLM, email, calendar, notifications, approvals, payments
+│   ├── security/      authentication and approval policy, data redaction
+│   ├── database/      SQLAlchemy models
+│   ├── evaluation/    benchmark.py
+│   └── main.py
+├── frontend/          React dashboard (components, pages, services)
+├── frontend-demo/     Standalone demo UI by Bipasha (sample data, no backend needed)
 ├── docs/
-│   ├── architecture.md
-│   ├── research_methodology.md
-│   └── api_documentation.md
-|
-├── README.md
-├── CONTRIBUTING.md
-└── LICENSE
+├── README.md  CONTRIBUTING.md  LICENSE
 ```
 
----
+## Evaluation
 
-## 📌 Current Development Roadmap
+```bash
+cd backend
+python -m evaluation.benchmark
+```
 
-### Phase 1
-- [ ] Project Setup
-- [ ] Frontend Dashboard
-- [ ] FastAPI Backend
+Checks intent routing (10 labelled requests), payment gating, fail-closed policy, data redaction, double-booking detection and email-to-task extraction.
 
-### Phase 2
-- [ ] Email Agent
-- [ ] Task Agent
-- [ ] Calendar Agent
-- [ ] Reminder Agent
+## Honest limitations
 
-### Phase 3
-- [ ] AI Agent Orchestration
-- [ ] Dashboard Integration
-- [ ] User Authentication
+- **The inbox is demo data** (five sample emails). Connecting real Gmail means implementing `fetch_from_gmail()` in `backend/tools/gmail_tools.py` with Google OAuth.
+- **Payments and refunds are simulated.** The approval flow is real; the money movement is a stub in `backend/services/payment_service.py`.
+- **Memory of recent chat turns is in-process** and resets when the server restarts. Saved facts persist in the database.
+- Reminders appear in the app while it is open; there are no push or SMS notifications yet.
 
-### Phase 4
-- [ ] Deployment
-- [ ] Final Demo
-- [ ] Hackathon Submission
+## Roadmap
 
----
+- [x] Phase 1: project setup, frontend dashboard, FastAPI backend
+- [x] Phase 2: Email, Task, Calendar and Reminder agents
+- [x] Phase 3: agent orchestration, dashboard integration, user authentication
+- [x] Phase 4: deployment, final demo, hackathon submission
+- [x] Next: real Gmail and Google Calendar sign-in, real payment provider, push notifications
 
-## 👥 Team
+## Team
 
-### Team Members
+Priyanka Dutta and Bipasha Saha
 
-- Priyanka Dutta
-- Bipasha Saha
+## License
 
----
-
-## 🌍 Vision
-
-We believe AI should do more than answer questions.
-
-AI should help people manage their lives.
-
-Homingo AI Chief of Staff aims to bring the benefits of a personal executive assistant to everyone through intelligent automation, proactive assistance, and seamless coordination.
-
----
-
-## 🚧 Project Status
-
-🔨 Currently under development for Homingo Hack Days 2026.
-
-Stay tuned for updates, demos, and feature releases.
+MIT. See [LICENSE](LICENSE).
