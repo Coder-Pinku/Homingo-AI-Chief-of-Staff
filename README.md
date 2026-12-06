@@ -120,32 +120,32 @@ More detail: [docs/architecture.md](docs/architecture.md), [docs/api_documentati
 
 <h3>Dashboard</h3>
 <p align="center">
-  <img src="assets/screenshots/AI_Chief_Staff_Dashboard.png" width="800">
+  <img src="assets/screenshorts/AI_Chief_Staff_Dashboard.png" width="800">
 </p>
 
 <h3>Chat With AI Agent</h3>
 <p align="center">
-  <img src="assets/screenshots/Demo1.png" width="800">
+  <img src="assets/screenshorts/Demo1.png" width="800">
 </p>
 
 <h3>Calendar Management</h3>
 <p align="center">
-  <img src="assets/screenshots/Calendar_Agent.png" width="800">
+  <img src="assets/screenshorts/Calendar_Agent.png" width="800">
 </p>
 
 <h3>Email Management</h3>
 <p align="center">
-  <img src="assets/screenshots/Email_Agent.png" width="800">
+  <img src="assets/screenshorts/Email_Agent.png" width="800">
 </p>
 
 <h3>Reminder Management</h3>
 <p align="center">
-  <img src="assets/screenshots/Reminder_Agent.png" width="800">
+  <img src="assets/screenshorts/Reminder_Agent.png" width="800">
 </p>
 
 <h3>Task Management</h3>
 <p align="center">
-  <img src="assets/screenshots/Task_Agent.png" width="800">
+  <img src="assets/screenshorts/Task_Agent.png" width="800">
 </p>
 
 
