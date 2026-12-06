@@ -4,7 +4,7 @@
 
 Built for **Homingo Hack Days 2026, Problem Statement A3: Personal Staff for Everyone.**
 
-**Demo video:** `<https://drive.google.com/drive/folders/1BC2fdKOEdKOdBCJY2XlY3wsgwklBHFcJ?usp=drive_link>`  |  **Team:** Priyanka Dutta, Bipasha Saha
+**Demo video:** `<[https://drive.google.com/drive/folders/1BC2fdKOEdKOdBCJY2XlY3wsgwklBHFcJ?usp=drive_link](https://drive.google.com/drive/folders/1BC2fdKOEdKOdBCJY2XlY3wsgwklBHFcJ?usp=sharing)>`  |  **Team:** Priyanka Dutta, Bipasha Saha
 
 ---
 
